@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      var canvas = document.querySelector("canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      var pen = canvas.getContext("2d");
+
+      var mouse = {
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+      };
+
+      // update mouse position
+      window.addEventListener("mousemove", function (event) {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+      });
+
+      var circleArray = [];
+
+      function Circle(x, y, r) {
+        this.x = x;
+        this.y = y;
+        this.r = r;
+
+        this.draw = function () {
+          pen.beginPath();
+          pen.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+          pen.fillStyle = "rgba(0,150,255,0.5)";
+          pen.fill();
+        };
+      }
+
+      function beginApp() {
+        requestAnimationFrame(beginApp);
+
+        // optional: clear canvas if you don’t want trails
+        pen.clearRect(0, 0, canvas.width, canvas.height);
+
+        var x = mouse.x;
+        var y = mouse.y;
+        var r = 5;
+
+        circleArray.push(new Circle(x, y, r));
+
+        for (var i = 0; i < circleArray.length; i++) {
+          circleArray[i].draw();
+        }
+
+        // optional: limit array size (avoid infinite memory growth)
+        if (circleArray.length > 100) {
+          circleArray.shift();
+        }
+      }
+
+      beginApp();
+    </script>
+  </body>
+</html>
